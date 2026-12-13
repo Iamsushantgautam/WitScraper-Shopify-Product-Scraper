@@ -2,23 +2,88 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WitScraper – Shopify Product Scraper &amp; CSV Tools</title>
+    <meta
+      name="description"
+      content="Extract Shopify product catalogs, variants, prices, descriptions, and images locally in Chrome and export clean Shopify-import ready CSVs."
+    />
+    <meta
+      name="keywords"
+      content="Shopify product scraper, WitScraper, Shopify CSV exporter, Chrome extension Shopify, Shopify CSV maker, Shopify AI prompts, Shopify apps"
+    />
+    <meta name="author" content="Sushant Gautam" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#008060" />
+    <link rel="canonical" href="https://witscraper.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WitScraper" />
+    <meta property="og:title" content="WitScraper – Shopify Product Scraper &amp; CSV Tools" />
+    <meta
+      property="og:description"
+      content="Extract Shopify product catalogs, variants, prices, descriptions, and images locally in Chrome and export clean Shopify-import ready CSVs."
+    />
+    <meta property="og:url" content="https://witscraper.vercel.app/" />
+    <meta property="og:image" content="https://witscraper.vercel.app/web-app-manifest-512x512.png" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WitScraper – Shopify Product Scraper &amp; CSV Tools" />
+    <meta
+      name="twitter:description"
+      content="Extract Shopify product catalogs locally in Chrome and export clean Shopify-import ready CSVs."
+    />
+    <meta name="twitter:image" content="https://witscraper.vercel.app/web-app-manifest-512x512.png" />
+
+    <!-- Favicons & Web Manifest -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="WitScraper" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WitScraper – Shopify Product Scraper</title>
-    <meta name="description" content="Scrape products from any Shopify store and export to CSV compatible with Shopify import. Built for creators and developers by Sushant Gautam." />
-    
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "WitScraper",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome",
+        "description": "Local-first Chrome extension to extract Shopify product catalogs, variants, prices, HTML descriptions, and images into Shopify-import compatible CSVs.",
+        "url": "https://witscraper.vercel.app/",
+        "author": {
+          "@type": "Person",
+          "name": "Sushant Gautam",
+          "url": "https://www.sushant.online"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
   </head>
   <body>
     <div id="root"></div>

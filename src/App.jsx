@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './components/Home';
 import CsvMaker from './Shopify CSV File Maker/CsvMaker';
 import ShopifyAiPrompt from './Shopify AI Prompts/ShopifyAiPrompt';
 import ShopifyApps from './ShopifyApps/ShopifyApps';
+import { SITE_URL, getSeoForPath } from './data/seoRoutes';
 
 // Sub-pages imports
 import Founder from './pages/Founder';
@@ -25,6 +27,30 @@ function App() {
     window.addEventListener('popstate', handleLocationChange);
     return () => window.removeEventListener('popstate', handleLocationChange);
   }, []);
+
+  useEffect(() => {
+    const seo = getSeoForPath(currentPath);
+    const canonicalUrl = `${SITE_URL}${currentPath === '/' ? '/' : currentPath}`;
+
+    document.title = seo.title;
+
+    const setMeta = (selector, content) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[property="og:title"]', seo.title);
+    setMeta('meta[property="og:description"]', seo.description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', seo.title);
+    setMeta('meta[name="twitter:description"]', seo.description);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', canonicalUrl);
+    }
+  }, [currentPath]);
 
   // Check if we are on standalone routes
   const isCsvMakerPage = currentPath.startsWith('/csv-maker');
@@ -87,6 +113,7 @@ function App() {
       )}
 
       <Footer />
+      <Analytics />
     </>
   );
 }
