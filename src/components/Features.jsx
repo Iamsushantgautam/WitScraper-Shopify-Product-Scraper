@@ -1,64 +1,79 @@
-import React from 'react';
+import SectionHeader from './ui/SectionHeader';
+import Button from './ui/Button';
+import {
+  ArrowRightIcon,
+  CodeIcon,
+  FilterIcon,
+  SearchIcon,
+  ShieldIcon,
+  SlidersIcon,
+  TableIcon,
+} from './ui/Icons';
 import '../styles/Features.css';
 
 function Features() {
   const features = [
     {
-      icon: "fas fa-search",
-      gradient: "bg-gradient-1",
-      name: "Shopify Auto-Detection",
-      desc: "Instantly identifies Shopify structures in active tabs. Keeps tabs clean, operating background-detection processes seamlessly."
+      index: '01',
+      icon: <SearchIcon size={18} />,
+      name: 'Shopify Auto-Detection',
+      desc: 'Identifies Shopify storefront endpoints automatically in your active tab with zero manual configuration.',
     },
     {
-      icon: "fas fa-chart-line",
-      gradient: "bg-gradient-2",
-      name: "Complete Meta Extract",
-      desc: "Scrapes variants, titles, descriptions (HTML formatted), handle paths, exact stock listings, images, prices, and tags."
+      index: '02',
+      icon: <CodeIcon size={18} />,
+      name: 'Complete Metadata Extraction',
+      desc: 'Captures variants, titles, HTML descriptions, handles, inventory status, image assets, prices, and tags.',
     },
     {
-      icon: "fas fa-sliders-h",
-      gradient: "bg-gradient-3",
-      name: "Catalog Diagnostics",
-      desc: "Displays comprehensive diagnostic reports about targets, including collection setups, oldest/newest products, and active themes."
+      index: '03',
+      icon: <SlidersIcon size={18} />,
+      name: 'Catalog Diagnostics',
+      desc: 'Inspects store collections, active theme version, oldest and newest product timestamps, and SKU counts.',
     },
     {
-      icon: "fas fa-file-csv",
-      gradient: "bg-gradient-4",
-      name: "Shopify Ready CSV",
-      desc: "Generates formatted files ready to be imported back into Shopify without adjustments. Includes precise multi-row variant support."
+      index: '04',
+      icon: <TableIcon size={18} />,
+      name: 'Shopify-Ready CSV Output',
+      desc: 'Formats multi-row variant exports that match the official Shopify Admin CSV import schema directly.',
     },
     {
-      icon: "fas fa-file-export",
-      gradient: "bg-gradient-5",
-      name: "Flexible Export Scope",
-      desc: "Download entire product databases, filter by designated store collections, select custom rows in grid view, or export individually."
+      index: '05',
+      icon: <FilterIcon size={18} />,
+      name: 'Flexible Export Scope',
+      desc: 'Export the full product catalog, scope down to a single collection, or pick specific rows before download.',
     },
     {
-      icon: "fas fa-user-shield",
-      gradient: "bg-gradient-6",
-      name: "No Setup & 100% Secure",
-      desc: "Runs entirely on your local machine as an unpackaged local extension. No remote accounts, no cloud APIs, and zero tracking scripts."
-    }
+      index: '06',
+      icon: <ShieldIcon size={18} />,
+      name: 'Local-First & Zero Tracking',
+      desc: 'Runs entirely inside your browser as an unpacked extension. No accounts, external servers, or telemetry.',
+    },
   ];
-  
+
   return (
     <section id="features" className="features-section">
       <div className="section-container">
-        <div className="section-header">
-          <h2 className="section-title">Designed for Maximum Speed & Accuracy</h2>
-          <p className="section-subtitle">WitScraper streamlines your e-commerce analysis pipeline by providing instantaneous access to complete store records.</p>
-        </div>
+        <SectionHeader
+          eyebrow="02 // CAPABILITIES"
+          title="Designed for Speed & Schema Accuracy"
+          subtitle="Direct access to structured Shopify catalog data without subscriptions or third-party relays."
+          action={
+            <Button href="/docs" variant="outline" size="sm" rightIcon={<ArrowRightIcon size={14} />}>
+              Read Documentation
+            </Button>
+          }
+        />
 
-        <div className="features-grid">
-          {features.map((feat, index) => (
-            <div className="feature-card" key={index}>
-              <div className={`feature-icon ${feat.gradient}`}>
-                <i className={feat.icon}></i>
+        <div className="features-matrix">
+          {features.map((feat) => (
+            <div className="feature-cell" key={feat.index}>
+              <div className="feature-cell-top">
+                <span className="feature-cell-icon">{feat.icon}</span>
+                <span className="feature-cell-index">{feat.index}</span>
               </div>
-              <div className="feature-info">
-                <h3 className="feature-name">{feat.name}</h3>
-                <p className="feature-desc">{feat.desc}</p>
-              </div>
+              <h3 className="feature-name">{feat.name}</h3>
+              <p className="feature-desc">{feat.desc}</p>
             </div>
           ))}
         </div>

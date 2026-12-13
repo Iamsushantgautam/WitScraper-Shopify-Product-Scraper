@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Button from './ui/Button';
+import { DownloadIcon } from './ui/Icons';
+import { CREATOR_INFO, PROJECT_INFO, SOCIAL_LINKS } from '../data/siteInfo';
 import '../styles/Navbar.css';
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(prev => !prev);
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
   const closeMobileMenu = () => {
@@ -15,14 +18,12 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-container">
-        {/* Logo Area */}
         <a href="/" className="logo-area" onClick={closeMobileMenu}>
-          <img src="/extension/icons/icon-48.png" alt="WitScraper Logo" className="nav-logo" />
-          <span className="nav-brand">WitScraper</span>
+          <img src={PROJECT_INFO.logos.lg} alt={`${PROJECT_INFO.name} Logo`} className="nav-logo" />
+          <span className="nav-brand">{PROJECT_INFO.name}</span>
         </a>
 
-        {/* Desktop Navigation Links */}
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Primary Navigation">
           <a href="/csv-maker">CSV Master Tool</a>
           <a href="/shopifyaiprompts">Shopify AI Prompts</a>
           <a href="/shopify-apps">Shopify Apps</a>
@@ -30,21 +31,21 @@ function Navbar() {
           <a href="/founder">Meet Founder</a>
         </nav>
 
-        {/* Desktop CTA */}
         <div className="nav-cta-wrapper">
-          <a href="/witscraper-extension.zip" className="btn btn-nav" download>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
+          <Button
+            href={PROJECT_INFO.downloadUrl}
+            download
+            variant="primary"
+            size="md"
+            leftIcon={<DownloadIcon size={15} />}
+          >
             Download ZIP
-          </a>
+          </Button>
         </div>
 
-        {/* Mobile Hamburger Button Toggle */}
-        <button 
-          className={`nav-hamburger-btn ${isMobileMenuOpen ? 'open' : ''}`} 
+        <button
+          type="button"
+          className={`nav-hamburger-btn ${isMobileMenuOpen ? 'open' : ''}`}
           onClick={toggleMobileMenu}
           aria-label="Toggle Navigation Menu"
         >
@@ -54,47 +55,69 @@ function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer Side Panel Overlay */}
       <div className={`nav-mobile-drawer ${isMobileMenuOpen ? 'show' : ''}`}>
-        <nav className="mobile-nav-links">
+        <div className="mobile-drawer-header">
+          <a href="/" className="logo-area" onClick={closeMobileMenu}>
+            <img src={PROJECT_INFO.logos.lg} alt={`${PROJECT_INFO.name} Logo`} className="nav-logo" />
+            <span className="nav-brand">{PROJECT_INFO.name}</span>
+          </a>
+        </div>
+        <nav className="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="/" onClick={closeMobileMenu}>
+            Home
+          </a>
           <a href="/csv-maker" onClick={closeMobileMenu}>
-            <i className="fas fa-file-csv"></i> CSV Master Tool
+            CSV Master Tool
           </a>
           <a href="/shopifyaiprompts" onClick={closeMobileMenu}>
-            <i className="fas fa-magic"></i> Shopify AI Prompts
+            Shopify AI Prompts
           </a>
           <a href="/shopify-apps" onClick={closeMobileMenu}>
-            <i className="fas fa-store"></i> Shopify Apps
+            Shopify Apps
           </a>
           <a href="/docs" onClick={closeMobileMenu}>
-            <i className="fas fa-book"></i> Features & Docs
+            Features & Docs
           </a>
           <a href="/founder" onClick={closeMobileMenu}>
-            <i className="fas fa-user-circle"></i> Meet Founder
-          </a>
-          
-          <a href="/witscraper-extension.zip" className="btn btn-nav mobile-cta-btn" download onClick={closeMobileMenu}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Download ZIP
+            Meet Founder
           </a>
 
-          {/* Mobile Drawer Footer Info & Socials */}
+          <div className="mobile-cta-wrap">
+            <Button
+              href={PROJECT_INFO.downloadUrl}
+              download
+              variant="primary"
+              size="md"
+              fullWidth
+              leftIcon={<DownloadIcon size={15} />}
+              onClick={closeMobileMenu}
+            >
+              Download Extension ZIP
+            </Button>
+          </div>
+
           <div className="mobile-drawer-footer">
             <div className="mobile-social-links">
-              <a href="https://github.com/Iamsushantgautam" target="_blank" rel="noopener noreferrer" title="GitHub"><i className="fab fa-github"></i></a>
-              <a href="https://www.linkedin.com/in/iamsushantgautam" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i className="fab fa-linkedin"></i></a>
-              <a href="https://www.sushant.online" target="_blank" rel="noopener noreferrer" title="Portfolio"><i className="fas fa-globe"></i></a>
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={social.label}
+                  style={{ '--social-color': social.color }}
+                >
+                  <i className={social.iconClass}></i>
+                </a>
+              ))}
             </div>
-            <p className="mobile-version-text">WitScraper v1.0.0 • Handcrafted by Sushant</p>
+            <p className="mobile-version-text">
+              {PROJECT_INFO.name} v{PROJECT_INFO.version} · {CREATOR_INFO.name}
+            </p>
           </div>
         </nav>
       </div>
 
-      {/* Mobile Drawer Side Panel Dim Backdrop */}
       {isMobileMenuOpen && (
         <div className="nav-mobile-backdrop" onClick={closeMobileMenu}></div>
       )}

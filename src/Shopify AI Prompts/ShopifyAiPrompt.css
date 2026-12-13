@@ -5,40 +5,19 @@
 /* ── Page Shell ── */
 .sdv-page {
     min-height: 100vh;
-    background: #f0f4f8;
+    background: #ffffff;
 }
 
-/* ═══════════════════════════════════════════════
-   HERO HEADER — Dark Full Width
-   ═══════════════════════════════════════════════ */
 .sdv-hero {
-    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f5f3ff 100%);
-    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-hairline, #e2e8f0);
     position: relative;
-    overflow: hidden;
     padding-bottom: 0;
 }
 
-/* subtle dot pattern */
-.sdv-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(79, 70, 229, 0.08) 1px, transparent 1px);
-    background-size: 28px 28px;
-    pointer-events: none;
-}
-
-/* purple glow orb */
+.sdv-hero::before,
 .sdv-hero::after {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -60px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.06) 0%, transparent 70%);
-    pointer-events: none;
+    display: none;
 }
 
 .sdv-hero-inner {
@@ -74,24 +53,26 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: rgba(16, 185, 129, 0.1);
-    color: #047857;
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    padding: 3px 10px;
-    border-radius: 50px;
-    font-size: 0.7rem;
+    background: var(--primary-tint, #f3faf7);
+    color: var(--primary, #008060);
+    border: 1px solid #cce6dc;
+    padding: 3px 9px;
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
 }
 
 .sdv-badge-count {
-    background: rgba(0, 0, 0, 0.04);
+    background: #ffffff;
     color: #475569;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    padding: 3px 10px;
-    border-radius: 50px;
-    font-size: 0.7rem;
+    border: 1px solid var(--border-hairline, #e2e8f0);
+    padding: 3px 9px;
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     font-weight: 600;
 }
 
@@ -131,15 +112,15 @@
     width: 100%;
     padding: 9px 36px 9px 38px;
     background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    border-radius: 0;
     color: #0f172a;
     font-size: 0.85rem;
     font-family: inherit;
     outline: none;
-    transition: all 0.25s ease;
+    transition: border-color 0.14s ease;
     box-sizing: border-box;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    box-shadow: none;
 }
 
 .sdv-search::placeholder {
@@ -154,20 +135,19 @@
 
 .sdv-clear {
     position: absolute;
-    right: 14px;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
     background: #f1f5f9;
     border: none;
     color: #64748b;
-    border-radius: 50%;
+    border-radius: 0;
     width: 22px;
     height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
 .sdv-clear:hover {
@@ -183,16 +163,16 @@
 
 .sdv-tag {
     padding: 4px 12px;
-    border-radius: 50px;
-    border: 1px solid #e2e8f0;
+    border-radius: 0;
+    border: 1px solid var(--border-strong, #cbd5e1);
     background: #ffffff;
-    color: #64748b;
+    color: #475569;
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+    box-shadow: none;
 }
 
 .sdv-tag:hover {
@@ -225,16 +205,15 @@
 }
 
 .sdv-clear-all {
-    background: none;
-    border: 1px solid #e2e8f0;
-    color: #475569;
-    padding: 4px 12px;
-    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    color: #0f172a;
+    padding: 5px 12px;
+    border-radius: 0;
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.2s;
 }
 
 .sdv-clear-all:hover {
@@ -261,16 +240,15 @@
 }
 
 .sdv-empty button {
-    background: none;
-    border: 1.5px solid #e2e8f0;
-    color: #475569;
-    padding: 8px 20px;
-    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    color: #0f172a;
+    padding: 8px 18px;
+    border-radius: 0;
     cursor: pointer;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 600;
     font-family: inherit;
-    transition: all 0.2s;
 }
 
 .sdv-empty button:hover {
@@ -290,18 +268,18 @@
 .sdv-featured-card {
     display: grid;
     grid-template-columns: 45% 55%;
-    background: white;
-    border-radius: 20px;
+    background: #ffffff;
+    border-radius: 0;
     overflow: hidden;
-    border: 1.5px solid #e8edf2;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-    min-height: 360px;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    box-shadow: none;
+    min-height: 320px;
 }
 
 .sdv-featured-card:hover {
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
-    transform: translateY(-3px);
+    box-shadow: none;
+    transform: none;
+    border-color: var(--primary, #008060);
 }
 
 /* Image column */
@@ -328,18 +306,18 @@
 
 .sdv-feat-badge {
     position: absolute;
-    top: 16px;
-    left: 16px;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    color: #c8f06a;
-    font-size: 0.68rem;
-    font-weight: 800;
+    top: 12px;
+    left: 12px;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 5px 12px;
-    border-radius: 50px;
-    border: 1px solid rgba(149, 191, 71, 0.3);
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 0;
+    border: 1px solid #334155;
 }
 
 /* Content column */
@@ -377,8 +355,8 @@
    ═══════════════════════════════════════════════ */
 .sdv-prompt-box {
     background: #f8fafc;
-    border: 1px solid #e8edf2;
-    border-radius: 10px;
+    border: 1px solid var(--border-hairline, #e2e8f0);
+    border-radius: 0;
     padding: 0.9rem 1rem;
     flex: 1;
     display: flex;
@@ -386,7 +364,7 @@
     max-height: 220px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #d1d5db transparent;
+    scrollbar-color: #cbd5e1 transparent;
 }
 
 .sdv-prompt-box::-webkit-scrollbar {
@@ -398,8 +376,8 @@
 }
 
 .sdv-prompt-box::-webkit-scrollbar-thumb {
-    background: #d1d5db;
-    border-radius: 10px;
+    background: #cbd5e1;
+    border-radius: 0;
 }
 
 .sdv-prompt-box::-webkit-scrollbar-thumb:hover {
@@ -428,56 +406,54 @@
     gap: 6px;
     padding: 8px 16px;
     background: #0f172a;
-    color: white;
-    border: none;
-    border-radius: 9px;
+    color: #ffffff;
+    border: 1px solid #0f172a;
+    border-radius: 0;
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
     align-self: flex-start;
 }
 
 .sdv-copy-btn:hover {
-    background: #95bf47;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(149, 191, 71, 0.4);
+    background: var(--primary, #008060);
+    border-color: var(--primary, #008060);
+    transform: none;
+    box-shadow: none;
 }
 
 .sdv-copy-btn:active {
-    transform: translateY(0);
+    transform: none;
 }
 
 .sdv-copy-btn.primary {
-    padding: 10px 22px;
-    font-size: 0.88rem;
-    border-radius: 11px;
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    border-radius: 0;
 }
 
-/* ═══════════════════════════════════════════════
-   REGULAR CARD GRID
-   ═══════════════════════════════════════════════ */
 .sdv-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    gap: 16px;
 }
 
 .sdv-card {
-    background: white;
-    border-radius: 16px;
-    border: 1.5px solid #e8edf2;
+    background: #ffffff;
+    border-radius: 0;
+    border: 1px solid var(--border-strong, #cbd5e1);
     overflow: hidden;
-    transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+    transition: border-color 0.14s ease;
     display: flex;
     flex-direction: column;
 }
 
 .sdv-card:hover {
-    box-shadow: 0 10px 36px rgba(0, 0, 0, 0.08);
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: none;
+    transform: none;
+    border-color: var(--primary, #008060);
 }
 
 .sdv-card-accent-bar {
@@ -502,12 +478,13 @@
 }
 
 .sdv-card-tag {
-    font-size: 0.68rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
-    padding: 3px 9px;
-    border-radius: 50px;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 0;
     border: 1px solid transparent;
     white-space: nowrap;
 }
@@ -539,22 +516,23 @@
    ═══════════════════════════════════════════════ */
 .sdv-toast {
     position: fixed;
-    top: 88px;
-    right: 28px;
+    top: 96px;
+    right: 24px;
     z-index: 9999;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 10px;
     background: #0f172a;
     color: white;
-    padding: 0.8rem 1.25rem;
-    border-radius: 12px;
-    font-size: 0.88rem;
+    padding: 12px 18px;
+    border-radius: 0;
+    border: 1px solid #1e293b;
+    border-left: 3px solid var(--primary, #008060);
+    font-size: 0.85rem;
     font-weight: 600;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: none;
     transform: translateX(130%);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.2s ease;
     pointer-events: none;
 }
 
@@ -666,5 +644,7 @@
 }
 
 @keyframes sdv-spin {
-    to { transform: rotate(360deg); }
-}
+    to {
+        transform: rotate(360deg);
+    }
+}

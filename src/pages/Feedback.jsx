@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Button from '../components/ui/Button';
+import { CREATOR_INFO } from '../data/siteInfo';
 import './Pages.css';
 
 function Feedback() {
@@ -12,6 +14,11 @@ function Feedback() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus({ type: 'error', message: 'Feedback service key is not configured.' });
+      return;
+    }
     setIsSubmitting(true);
     setStatus({ type: '', message: '' });
     
@@ -22,11 +29,11 @@ function Feedback() {
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        access_key: 'b3b48ffe-9e5e-41c5-b7f6-b4e505acff7e',
+        access_key: accessKey,
         formType: 'Feedback Form',
-        email: 'iamsushantgatam@gmail.com',
-        _email: 'iamsushantgatam@gmail.com',
-        _replyto: 'iamsushantgatam@gmail.com',
+        email: CREATOR_INFO.email,
+        _email: CREATOR_INFO.email,
+        _replyto: CREATOR_INFO.email,
         rating: rating,
         category: feedbackCategory,
         comments: comments
@@ -125,7 +132,7 @@ function Feedback() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
-            <button type="submit" className="btn-submit" disabled={isSubmitting} style={{ marginTop: 0 }}>
+            <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <i className="fas fa-spinner fa-spin" style={{ marginRight: '8px' }}></i> Sending...
@@ -135,7 +142,7 @@ function Feedback() {
                   <i className="fas fa-check-circle"></i> Submit Feedback
                 </>
               )}
-            </button>
+            </Button>
 
             {status.message && (
               <div className={`form-status-msg ${status.type}`}>

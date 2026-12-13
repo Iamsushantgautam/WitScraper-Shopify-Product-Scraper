@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Button from '../components/ui/Button';
+import { CREATOR_INFO } from '../data/siteInfo';
 import './Pages.css';
 
 function Content() {
@@ -22,6 +24,11 @@ function Content() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus({ type: 'error', message: 'Form service key is not configured.' });
+      return;
+    }
     setIsSubmitting(true);
     setStatus({ type: '', message: '' });
 
@@ -32,12 +39,12 @@ function Content() {
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        access_key: 'b3b48ffe-9e5e-41c5-b7f6-b4e505acff7e',
+        access_key: accessKey,
         formType: 'Contact Form',
         name: formData.name,
-        email: formData.email || 'iamsushantgatam@gmail.com',
-        _email: formData.email || 'iamsushantgatam@gmail.com',
-        _replyto: formData.email || 'iamsushantgatam@gmail.com',
+        email: formData.email || CREATOR_INFO.email,
+        _email: formData.email || CREATOR_INFO.email,
+        _replyto: formData.email || CREATOR_INFO.email,
         subject: formData.subject,
         message: formData.message
       }),
@@ -78,7 +85,7 @@ function Content() {
       <div className="page-card" style={{ maxWidth: '700px', margin: '0 auto' }}>
         
         {/* Header */}
-        <section className="page-section" style={{ textAlign: 'center' }}>
+        <section className="page-section">
           <h1 className="page-title">Contact Us</h1>
           <p className="page-subtitle">Have questions or want to collaborate? Send a message!</p>
         </section>
@@ -145,7 +152,7 @@ function Content() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-start' }}>
-            <button type="submit" className="btn-submit" disabled={isSubmitting} style={{ marginTop: 0 }}>
+            <Button type="submit" variant="primary" size="md" disabled={isSubmitting}>
               {isSubmitting ? (
                 <>
                   <i className="fas fa-spinner fa-spin" style={{ marginRight: '8px' }}></i> Sending...
@@ -155,7 +162,7 @@ function Content() {
                   <i className="fas fa-paper-plane"></i> Send Message
                 </>
               )}
-            </button>
+            </Button>
 
             {status.message && (
               <div className={`form-status-msg ${status.type}`}>

@@ -1,26 +1,25 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Toast from './Toast';
-import ShopifyPromptCard from '../Shopify AI Prompts/ShopifyPromptCard';
+import SectionHeader from './ui/SectionHeader';
+import Button from './ui/Button';
+import { ArrowRightIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon } from './ui/Icons';
 import '../styles/PromptsCarousel.css';
-import '../Shopify AI Prompts/ShopifyAiPrompt.css';
 
 function PromptsCarousel() {
   const [prompts, setPrompts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => Boolean(import.meta.env.VITE_PUBLIC_API_KEY));
 
   useEffect(() => {
     const apiKey = import.meta.env.VITE_PUBLIC_API_KEY;
     if (!apiKey) {
-      console.warn('VITE_PUBLIC_API_KEY is not defined in the environment.');
-      setLoading(false);
       return;
     }
     fetch(`https://witvault-backend.onrender.com/api/apikeys/public/${apiKey}`)
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data && Array.isArray(data.prompts)) {
-          const mapped = data.prompts.map(p => {
-            const apiTags = (p.tags || []).map(t => t.toLowerCase());
+          const mapped = data.prompts.map((p) => {
+            const apiTags = (p.tags || []).map((t) => t.toLowerCase());
             let tag = 'Content';
             if (apiTags.includes('homepage')) {
               tag = 'Homepage';
@@ -30,106 +29,93 @@ function PromptsCarousel() {
               tag = 'Marketing';
             } else if (apiTags.includes('product') || apiTags.includes('products')) {
               tag = 'Product';
-            } else if (apiTags.includes('social proof') || apiTags.includes('testimonials') || apiTags.includes('reviews') || apiTags.includes('stars')) {
+            } else if (
+              apiTags.includes('social proof') ||
+              apiTags.includes('testimonials') ||
+              apiTags.includes('reviews') ||
+              apiTags.includes('stars')
+            ) {
               tag = 'Social Proof';
             }
             return {
               id: p._id || p.id,
               title: p.title,
-              tag: tag,
+              tag,
               desc: p.description || p.desc || p.summary,
               prompt: p.prompt,
-              img: p.image || null
+              img: p.image || null,
             };
           });
           setPrompts(mapped);
         }
         setLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Error fetching prompts for carousel:', err);
         setLoading(false);
       });
   }, []);
 
-  // Prompts with images first, then fill to 4 total
-  const withImg    = prompts.filter(p => p.img);
-  const withoutImg = prompts.filter(p => !p.img);
+  const withImg = prompts.filter((p) => p.img);
+  const withoutImg = prompts.filter((p) => !p.img);
   const carouselPrompts = [...withImg, ...withoutImg].slice(0, 4);
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [copiedId,    setCopiedId]    = useState(null);
-  const [showToast,   setShowToast]   = useState(false);
-  const [toastMessage,setToastMessage]= useState('');
-  const [isPaused,    setIsPaused]    = useState(false);
-  const [animating,   setAnimating]   = useState(false);
-  const [direction,   setDirection]   = useState('next');
+  const [copiedId, setCopiedId] = useState(null);
+  const [showToast, setShowToast] = useState(false);
+  const [toastMessage, setToastMessage] = useState('');
+  const [isPaused, setIsPaused] = useState(false);
 
-  // Auto-rotate
   useEffect(() => {
     if (isPaused || carouselPrompts.length === 0) return;
-    const interval = setInterval(() => goTo('next'), 5000);
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % carouselPrompts.length);
+    }, 5500);
     return () => clearInterval(interval);
-  }, [isPaused, activeIndex, carouselPrompts.length]);
+  }, [isPaused, carouselPrompts.length]);
 
   const goTo = (dir, targetIndex = null) => {
-    if (animating || carouselPrompts.length === 0) return;
-    const next =
-      targetIndex !== null
-        ? targetIndex
-        : dir === 'next'
-        ? (activeIndex + 1) % carouselPrompts.length
-        : (activeIndex - 1 + carouselPrompts.length) % carouselPrompts.length;
-
-    setDirection(targetIndex !== null
-      ? targetIndex > activeIndex ? 'next' : 'prev'
-      : dir);
-    setAnimating(true);
-    setTimeout(() => {
-      setActiveIndex(next);
-      setAnimating(false);
-    }, 300);
+    if (carouselPrompts.length === 0) return;
+    if (targetIndex !== null) {
+      setActiveIndex(targetIndex);
+      return;
+    }
+    setActiveIndex((prev) =>
+      dir === 'next'
+        ? (prev + 1) % carouselPrompts.length
+        : (prev - 1 + carouselPrompts.length) % carouselPrompts.length
+    );
   };
 
-  const handleCopy = (e, text) => {
-    e.stopPropagation();
+  const handleCopy = (text, item) => {
     navigator.clipboard.writeText(text);
-    setCopiedId(active.id);
-    setToastMessage(`"${active.title}" prompt copied!`);
+    setCopiedId(item.id);
+    setToastMessage(`Copied "${item.title}" prompt.`);
     setShowToast(true);
-    setTimeout(() => setCopiedId(null), 2000);
-    setTimeout(() => setShowToast(false), 4500);
+    setTimeout(() => setCopiedId(null), 1800);
+    setTimeout(() => setShowToast(false), 3800);
   };
 
   if (loading) {
     return (
       <section id="prompts-showcase" className="prompts-section">
         <div className="section-container">
-          {/* Header */}
-          <div className="section-header">
-            <h2 className="section-title">Shopify AI Section Prompts</h2>
-            <p className="section-subtitle">
-              Copy our optimized, senior-level theme developer prompts to instantly generate
-              fully responsive custom Liquid sections with AI.
-            </p>
-          </div>
-          {/* Shimmering Carousel PromptCard Skeleton matching sdv-featured-card */}
-          <div className="sdv-featured-card" style={{ boxShadow: 'none', border: '1px solid #e8edf2', maxWidth: '800px', margin: '0 auto' }}>
-            <div className="sdv-feat-img">
-              <div className="skeleton skeleton-image" style={{ width: '100%', height: '100%', borderRadius: '0' }} />
+          <SectionHeader
+            eyebrow="03 // LIQUID PROMPT LIBRARY"
+            title="Shopify AI Section Prompts"
+            subtitle="Production-ready Liquid section prompts engineered for clean responsive Shopify themes."
+          />
+          <div className="prompt-showcase-grid">
+            <div className="prompt-media-col">
+              <div className="skeleton skeleton-image" style={{ minHeight: '280px' }} />
             </div>
-            <div className="sdv-feat-body" style={{ width: '100%' }}>
-              <div className="sdv-feat-top">
-                <div className="skeleton skeleton-tag" />
-              </div>
-              <div className="skeleton skeleton-title" style={{ width: '50%', height: '28px' }} />
-              <div className="skeleton skeleton-text" style={{ width: '90%', height: '14px' }} />
-              <div className="skeleton skeleton-text" style={{ width: '75%', height: '14px' }} />
-              <div className="sdv-prompt-box" style={{ flex: 'none', height: '100px', minHeight: '100px' }}>
-                <div className="skeleton skeleton-text" style={{ width: '95%' }} />
-                <div className="skeleton skeleton-text" style={{ width: '60%' }} />
-              </div>
-              <div className="skeleton skeleton-button" style={{ width: '150px', height: '44px', borderRadius: '11px' }} />
+            <div className="prompt-content-col">
+              <div className="skeleton skeleton-tag" style={{ marginBottom: '12px' }} />
+              <div className="skeleton skeleton-title" />
+              <div className="skeleton skeleton-text" />
+              <div className="skeleton skeleton-text short" />
+              <div className="skeleton" style={{ height: '110px', marginTop: '12px' }} />
+              <div className="skeleton skeleton-button" style={{ marginTop: '16px' }} />
             </div>
           </div>
         </div>
@@ -142,69 +128,111 @@ function PromptsCarousel() {
   }
 
   const active = carouselPrompts[activeIndex];
+  const isCopied = copiedId === active.id;
 
   return (
     <>
       <section id="prompts-showcase" className="prompts-section">
         <div className="section-container">
+          <SectionHeader
+            eyebrow="03 // LIQUID PROMPT LIBRARY"
+            title="Shopify AI Section Prompts"
+            subtitle="Production-ready Liquid section prompts engineered for clean responsive Shopify themes."
+            action={
+              <Button
+                href="/shopifyaiprompts"
+                variant="outline"
+                size="sm"
+                rightIcon={<ArrowRightIcon size={14} />}
+              >
+                View All ({prompts.length})
+              </Button>
+            }
+          />
 
-          {/* Header */}
-          <div className="section-header">
-            <h2 className="section-title">Shopify AI Section Prompts</h2>
-            <p className="section-subtitle">
-              Copy our optimized, senior-level theme developer prompts to instantly generate
-              fully responsive custom Liquid sections with AI.
-            </p>
-          </div>
-
-          {/* Carousel wrapper */}
           <div
-            className="pc-carousel-wrap"
+            className="prompt-showcase-grid"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            style={{ maxWidth: '800px', margin: '0 auto' }}
           >
-            {/* Slide — uses modular ShopifyPromptCard */}
-            <div className={`pc-slide-frame ${animating ? `exit-${direction}` : 'enter'}`}>
-              <ShopifyPromptCard
-                prompt={active}
-                index={activeIndex}
-                isFeatured={true}
-                onCopy={handleCopy}
-              />
+            {/* Left Media Pane */}
+            <div className="prompt-media-col">
+              <div className="prompt-media-bar">
+                <span className="prompt-tag-label">{active.tag.toUpperCase()}</span>
+                <span className="prompt-index-label">
+                  {String(activeIndex + 1).padStart(2, '0')} / {String(carouselPrompts.length).padStart(2, '0')}
+                </span>
+              </div>
+              {active.img ? (
+                <div className="prompt-img-frame">
+                  <img src={active.img} alt={active.title} />
+                </div>
+              ) : (
+                <div className="prompt-img-fallback">
+                  <span>LIQUID SECTION // {active.tag.toUpperCase()}</span>
+                </div>
+              )}
             </div>
 
-            {/* Navigation bar */}
-            <div className="pc-nav-bar">
-              <button className="pc-arrow" onClick={() => goTo('prev')} title="Previous">
-                <i className="fas fa-chevron-left" />
-              </button>
-
-              <div className="pc-dots">
-                {carouselPrompts.map((p, i) => (
-                  <button
-                    key={p.id}
-                    className={`pc-dot-btn ${i === activeIndex ? 'active' : ''}`}
-                    onClick={() => goTo(null, i)}
-                    title={`Slide to step ${i + 1}`}
-                  />
-                ))}
+            {/* Right Detail Pane */}
+            <div className="prompt-content-col">
+              <div className="prompt-detail-top">
+                <h3 className="prompt-title">{active.title}</h3>
+                <p className="prompt-desc">{active.desc}</p>
+                <div className="prompt-code-box">
+                  <div className="prompt-code-label">PROMPT EXCERPT</div>
+                  <p className="prompt-code-text">{active.prompt}</p>
+                </div>
               </div>
 
-              <button className="pc-arrow" onClick={() => goTo('next')} title="Next">
-                <i className="fas fa-chevron-right" />
-              </button>
+              <div className="prompt-controls-bar">
+                <Button
+                  variant={isCopied ? 'primary' : 'dark'}
+                  size="sm"
+                  onClick={() => handleCopy(active.prompt, active)}
+                  leftIcon={isCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+                >
+                  {isCopied ? 'Copied' : 'Copy Prompt'}
+                </Button>
+
+                <div className="prompt-nav-group">
+                  <div className="prompt-step-tabs" role="tablist" aria-label="Featured Prompts">
+                    {carouselPrompts.map((p, i) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={i === activeIndex}
+                        className={`prompt-step-tab ${i === activeIndex ? 'active' : ''}`}
+                        onClick={() => goTo(null, i)}
+                        title={p.title}
+                      >
+                        {String(i + 1).padStart(2, '0')}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="prompt-arrow-pair">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      iconOnly
+                      onClick={() => goTo('prev')}
+                      aria-label="Previous prompt"
+                      leftIcon={<ChevronLeftIcon size={14} />}
+                    />
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      iconOnly
+                      onClick={() => goTo('next')}
+                      aria-label="Next prompt"
+                      leftIcon={<ChevronRightIcon size={14} />}
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-
-          {/* Footer */}
-          <div className="pc-footer" style={{ maxWidth: '800px', margin: '28px auto 0' }}>
-            <span className="pc-footer-hint">
-              <i className="fas fa-magic" />&nbsp;{prompts.length} prompts in the library
-            </span>
-            <a href="/shopifyaiprompts" className="btn btn-secondary">View All Prompts</a>
-          </div>
-
         </div>
       </section>
 

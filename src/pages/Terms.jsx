@@ -1,4 +1,3 @@
-import React from 'react';
 import './Pages.css';
 
 function Terms() {
@@ -7,7 +6,7 @@ function Terms() {
       <div className="page-card">
         
         {/* Header */}
-        <section className="page-section" style={{ textAlign: 'center' }}>
+        <section className="page-section">
           <h1 className="page-title">Terms of Service</h1>
           <p className="page-subtitle">Effective Date: May 29, 2026</p>
         </section>

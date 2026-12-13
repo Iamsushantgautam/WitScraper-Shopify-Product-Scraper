@@ -1,50 +1,62 @@
 /* ==========================================================================
-   WitScraper React Landing Page Style System
-   Design: Premium Light Mode, Frosted Glassmorphism, Micro-interactions
-   Creator: Sushant Gautam (https://www.sushant.online)
+   WitScraper Global Style System
+   Design: Editorial Precision, Sharp 0px Geometry, Hairline Grid Structure
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. Design System & CSS Custom Properties
-   -------------------------------------------------------------------------- */
 :root {
-    /* Palette - Premium Light Mode */
-    --bg-dark: #f8fafc;        /* Slate 50 */
-    --card-bg-dark: #ffffff;   /* Pure White */
-    --card-border-dark: rgba(15, 23, 42, 0.06); /* Slate 900 at 6% */
-    
-    --primary: #008f5d;       /* Emerald Green (Logo) */
-    --primary-glow: rgba(0, 143, 93, 0.1);
-    --secondary: #10b981;     /* Mint Green */
-    --secondary-glow: rgba(16, 185, 129, 0.1);
-    --accent: #0ea5e9;        /* Sky Blue */
-    --green: #008f5d;         /* Emerald Green */
-    --orange: #f59e0b;        /* Amber Orange */
-    
-    --text-main: #0f172a;     /* Slate 900 */
-    --text-muted: #475569;    /* Slate 600 */
-    --text-dark: #1e293b;     /* Slate 800 */
-    
+    /* Core Surface & Border Palette */
+    --bg-page: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-muted: #f1f5f9;
+    --bg-dark: #ffffff;
+    --card-bg-dark: #ffffff;
+    --card-border-dark: #e2e8f0;
+    --border-hairline: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    /* Brand & Functional Colors */
+    --primary: #008060;
+    --primary-hover: #006e52;
+    --primary-tint: #f3faf7;
+    --primary-glow: rgba(0, 128, 96, 0.08);
+    --secondary: #0f172a;
+    --secondary-glow: rgba(15, 23, 42, 0.06);
+    --accent: #0284c7;
+    --green: #008060;
+    --orange: #d97706;
+
+    /* Ink */
+    --text-main: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --text-dark: #1e293b;
+
+    /* Layout & Geometry */
     --nav-height: 80px;
-    --border-radius-lg: 16px;
-    --border-radius-md: 10px;
-    
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    
-    /* Gradients */
-    --gradient-purple-pink: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-    --gradient-blue-purple: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
-    --gradient-dark-glass: rgba(255, 255, 255, 0.75);
-    
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --container-max: 1200px;
+    --border-radius-lg: 0px;
+    --border-radius-md: 0px;
+
+    /* Typography */
+    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Legacy Gradient Token Aliases (for sub-pages compatibility) */
+    --gradient-purple-pink: #008060;
+    --gradient-blue-purple: #0f172a;
+    --gradient-dark-glass: #ffffff;
+
+    --transition-smooth: all 0.16s ease;
+    --transition-bounce: all 0.16s ease;
 }
 
 /* --------------------------------------------------------------------------
-   2. Reset & Typography
+   Reset & Base Typography
    -------------------------------------------------------------------------- */
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -52,76 +64,25 @@
 
 html {
     scroll-behavior: smooth;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 body {
-    background-color: var(--bg-dark);
+    background-color: var(--bg-page);
     color: var(--text-main);
     font-family: var(--font-body);
-    line-height: 1.6;
+    line-height: 1.55;
     overflow-x: hidden;
-    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
     color: var(--text-main);
-}
-
-/* --------------------------------------------------------------------------
-   Section Headers & Typography Utility
-   -------------------------------------------------------------------------- */
-.section-header {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 36px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.section-title {
-    font-size: 2.15rem;
-    font-weight: 800;
-    margin-bottom: 16px;
-    color: var(--text-main);
-    letter-spacing: -0.03em;
-    position: relative;
-    padding-bottom: 14px;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 48px;
-    height: 3px;
-    background: var(--gradient-purple-pink);
-    border-radius: 2px;
-}
-
-.section-subtitle {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    line-height: 1.6;
-    max-width: 620px;
-    margin: 0 auto;
-}
-
-@media (max-width: 768px) {
-    .section-title {
-        font-size: 1.75rem;
-        padding-bottom: 10px;
-    }
-    .section-header {
-        margin-bottom: 28px;
-    }
 }
 
 a {
@@ -131,66 +92,115 @@ a {
 }
 
 /* --------------------------------------------------------------------------
-   3. Cosmic Watercolor Background
+   Shared Structural Container & Sub-page Section Headers
    -------------------------------------------------------------------------- */
-.cosmic-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
+.section-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
-.orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.08; /* Extremely soft water-color gradients on light bg */
+.section-header {
+    text-align: left;
+    max-width: 680px;
+    margin: 0 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-.orb-1 {
-    top: 5%;
-    right: 10%;
-    width: 500px;
-    height: 500px;
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-main);
+    letter-spacing: -0.025em;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    max-width: 600px;
+}
+
+/* Legacy button helpers preserved for sub-pages (CsvMaker, ShopifyApps) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border: 1px solid transparent;
+    line-height: 1.2;
+}
+
+.btn-primary {
     background: var(--primary);
-    animation: floatOrb 20s infinite alternate;
+    color: #ffffff;
+    border-color: var(--primary);
 }
 
-.orb-2 {
-    top: 40%;
-    left: -10%;
-    width: 600px;
-    height: 600px;
-    background: var(--secondary);
-    animation: floatOrb 25s infinite alternate-reverse;
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
 }
 
-.orb-3 {
-    top: 80%;
-    right: -10%;
-    width: 400px;
-    height: 400px;
-    background: var(--accent);
-    animation: floatOrb 18s infinite alternate;
+.btn-secondary {
+    background: #ffffff;
+    color: var(--text-main);
+    border-color: var(--border-strong);
 }
 
-@keyframes floatOrb {
-    0% { transform: translateY(0) scale(1); }
-    100% { transform: translateY(-50px) scale(1.15); }
+.btn-secondary:hover:not(:disabled) {
+    background: var(--bg-subtle);
+    border-color: var(--text-main);
+}
+
+.btn-green {
+    background: var(--text-main);
+    color: #ffffff;
+    border-color: var(--text-main);
+}
+
+.btn-green:hover:not(:disabled) {
+    background: #1e293b;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 17px;
+    }
+    .section-container {
+        padding: 0 16px;
+    }
+    .section-title {
+        font-size: 1.5rem;
+    }
+    .section-header {
+        margin-bottom: 20px;
+    }
 }
 
 /* --------------------------------------------------------------------------
-   Skeleton Shimmer Loading System
+   Skeleton Shimmer Loading System (Sharp 0px Geometry)
    -------------------------------------------------------------------------- */
 .skeleton {
     background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
     background-size: 200% 100%;
-    animation: skeleton-shimmer 1.5s infinite linear;
-    border-radius: 6px;
+    animation: skeleton-shimmer 1.4s infinite linear;
+    border-radius: 0;
 }
 
 @keyframes skeleton-shimmer {
@@ -202,7 +212,6 @@ a {
     height: 12px;
     width: 100%;
     margin-bottom: 8px;
-    border-radius: 4px;
 }
 
 .skeleton-text.short {
@@ -210,27 +219,22 @@ a {
 }
 
 .skeleton-title {
-    height: 24px;
-    width: 80%;
-    margin-bottom: 12px;
-    border-radius: 8px;
+    height: 22px;
+    width: 75%;
+    margin-bottom: 10px;
 }
 
 .skeleton-tag {
     height: 20px;
     width: 85px;
-    border-radius: 50px;
 }
 
 .skeleton-button {
-    height: 38px;
+    height: 36px;
     width: 120px;
-    border-radius: 10px;
 }
 
 .skeleton-image {
     width: 100%;
     height: 100%;
-    border-radius: 12px;
 }
-

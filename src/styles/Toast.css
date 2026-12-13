@@ -1,28 +1,27 @@
 /* ==========================================================================
-   Toast Component Styles
+   Toast Component Styles — Sharp 0px Notification Bar
    ========================================================================== */
 
 .toast {
     position: fixed;
-    bottom: 32px;
-    right: 32px;
-    background: rgba(5, 150, 105, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white;
-    padding: 14px 24px;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1), 0 0 30px rgba(5, 150, 105, 0.15);
+    bottom: 24px;
+    right: 24px;
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 3px solid var(--primary);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 0;
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-weight: 600;
-    font-size: 0.9rem;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 0.84rem;
     z-index: 2000;
-    transform: translateY(100px);
+    transform: translateY(80px);
     opacity: 0;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .toast.show {
@@ -31,5 +30,8 @@
 }
 
 .toast-icon {
-    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #10b981;
 }

@@ -1,4 +1,3 @@
-import React from 'react';
 import './Pages.css';
 
 function AboutUs() {
@@ -7,9 +6,9 @@ function AboutUs() {
       <div className="page-card">
         
         {/* Header */}
-        <section className="page-section" style={{ textAlign: 'center' }}>
+        <section className="page-section">
           <h1 className="page-title">About WitScraper</h1>
-          <p className="page-subtitle">handcrafting high-speed, local Shopify extraction mechanisms.</p>
+          <p className="page-subtitle">Handcrafting high-speed, local Shopify extraction mechanisms.</p>
         </section>
 
         {/* Mission */}
@@ -46,9 +45,9 @@ function AboutUs() {
         <section className="page-section">
           <h3><i className="fas fa-users"></i> Who is this for?</h3>
           <ul>
-            <li><li><i className="fas fa-check-circle"></i> <strong>Drop-shippers</strong> compiling supplier records quickly.</li></li>
-            <li><li><i className="fas fa-check-circle"></i> <strong>E-Commerce Developers</strong> migrating Shopify products onto sandbox testing stores.</li></li>
-            <li><li><i className="fas fa-check-circle"></i> <strong>Theme Designers</strong> setting up custom preview blocks immediately.</li></li>
+            <li><i className="fas fa-check-circle"></i> <strong>Drop-shippers</strong> compiling supplier records quickly.</li>
+            <li><i className="fas fa-check-circle"></i> <strong>E-Commerce Developers</strong> migrating Shopify products onto sandbox testing stores.</li>
+            <li><i className="fas fa-check-circle"></i> <strong>Theme Designers</strong> setting up custom preview blocks immediately.</li>
           </ul>
         </section>
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './components/Home';
@@ -40,62 +40,52 @@ function App() {
 
   return (
     <>
-      {/* Shared Background Cosmic Watercolor Blurs */}
-      <div className="cosmic-bg">
-        <div className="orb orb-1"></div>
-        <div className="orb orb-2"></div>
-        <div className="orb orb-3"></div>
-      </div>
-
-      {/* Shared Site Header */}
       <Navbar />
 
-      {/* Dynamic Main View switching */}
       {isCsvMakerPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <CsvMaker />
         </main>
       ) : isAiPromptsPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <ShopifyAiPrompt />
         </main>
       ) : isShopifyAppsPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <ShopifyApps />
         </main>
       ) : isFounderPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '80px', paddingBottom: '48px' }}>
           <Founder />
         </main>
       ) : isAboutPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <AboutUs />
         </main>
       ) : isPrivacyPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <Privacy />
         </main>
       ) : isTermsPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <Terms />
         </main>
       ) : isContentPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <Content />
         </main>
       ) : isFeedbackPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <Feedback />
         </main>
       ) : isDocsPage ? (
-        <main style={{ paddingTop: '120px', paddingBottom: '60px' }}>
+        <main style={{ paddingTop: '112px', paddingBottom: '48px' }}>
           <Docs />
         </main>
       ) : (
         <Home />
       )}
 
-      {/* Shared Site Footer */}
       <Footer />
     </>
   );

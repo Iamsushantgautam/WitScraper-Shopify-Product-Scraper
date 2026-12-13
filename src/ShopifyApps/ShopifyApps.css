@@ -11,37 +11,15 @@
     overflow-x: hidden;
 }
 
-/* Floating Background Blur */
 .sapps-container::before,
 .sapps-container::after {
-    content: '';
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    filter: blur(140px);
-    z-index: -1;
-    opacity: 0.12;
-    animation: floating-blur 20s infinite alternate;
-}
-
-.sapps-container::before {
-    background: radial-gradient(circle, #008060, transparent);
-    top: -100px;
-    left: -200px;
-}
-
-.sapps-container::after {
-    background: radial-gradient(circle, #3b82f6, transparent);
-    bottom: 300px;
-    right: -200px;
-    animation-delay: -5s;
+    display: none;
 }
 
 /* ── Hero Header ── */
 .sapps-hero {
-    background: linear-gradient(135deg, #f8fafc 0%, #f3fcf9 50%, #effaf5 100%);
-    border-bottom: 1px solid #e2e8f0;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-hairline, #e2e8f0);
     position: relative;
     overflow: visible;
     padding-bottom: 0;
@@ -49,26 +27,9 @@
     max-width: 100%;
 }
 
-/* subtle dot pattern */
-.sapps-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(0, 128, 96, 0.05) 1px, transparent 1px);
-    background-size: 28px 28px;
-    pointer-events: none;
-}
-
-/* emerald glow orb */
+.sapps-hero::before,
 .sapps-hero::after {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -60px;
-    width: 500px;
-    height: 500px;
-    background: radial-gradient(circle, rgba(0, 128, 96, 0.05) 0%, transparent 70%);
-    pointer-events: none;
+    display: none;
 }
 
 .sapps-hero-inner {
@@ -108,24 +69,26 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: rgba(0, 128, 96, 0.08);
+    background: var(--primary-tint, #f3faf7);
     color: #008060;
-    border: 1px solid rgba(0, 128, 96, 0.2);
-    padding: 3px 10px;
-    border-radius: 50px;
-    font-size: 0.7rem;
+    border: 1px solid #cce6dc;
+    padding: 3px 9px;
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
 }
 
 .sapps-badge-count {
-    background: rgba(0, 0, 0, 0.04);
+    background: #ffffff;
     color: #475569;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    padding: 3px 10px;
-    border-radius: 50px;
-    font-size: 0.7rem;
+    border: 1px solid var(--border-hairline, #e2e8f0);
+    padding: 3px 9px;
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
     font-weight: 600;
 }
 
@@ -181,17 +144,17 @@
 
 .sapps-search {
     width: 100%;
-    padding: 11px 40px 11px 44px;
+    padding: 10px 36px 10px 40px;
     background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 12px;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    border-radius: 0;
     color: #0f172a;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-family: inherit;
     outline: none;
-    transition: all 0.25s ease;
+    transition: border-color 0.14s ease;
     box-sizing: border-box;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    box-shadow: none;
 }
 
 .sapps-search::placeholder {
@@ -206,20 +169,19 @@
 
 .sapps-clear {
     position: absolute;
-    right: 14px;
+    right: 10px;
     top: 50%;
     transform: translateY(-50%);
     background: #f1f5f9;
     border: none;
     color: #64748b;
-    border-radius: 50%;
+    border-radius: 0;
     width: 22px;
     height: 22px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
 .sapps-clear:hover {
@@ -231,17 +193,17 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 11px 18px;
+    padding: 10px 16px;
     background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 12px;
-    color: #475569;
-    font-size: 0.9rem;
-    font-weight: 700;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    border-radius: 0;
+    color: #0f172a;
+    font-size: 0.86rem;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+    box-shadow: none;
     box-sizing: border-box;
 }
 
@@ -270,17 +232,14 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1.5px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    border-radius: 0;
+    padding: 1.15rem;
     margin-top: 1rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     width: 100%;
     box-sizing: border-box;
-    animation: sapps-slide-down 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
     position: relative;
     z-index: 50;
 }
@@ -322,17 +281,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
+    padding: 9px 12px;
     background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    border-radius: 0;
     color: #0f172a;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
     user-select: none;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 .sapps-dropdown-trigger:hover {
@@ -361,16 +318,15 @@
     top: 100%;
     left: 0;
     right: 0;
-    margin-top: 6px;
-    padding: 6px 0;
+    margin-top: 4px;
+    padding: 4px 0;
     background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border-strong, #cbd5e1);
+    border-radius: 0;
+    box-shadow: none;
     list-style: none;
     z-index: 9999;
     box-sizing: border-box;
-    animation: sapps-slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .sapps-dropdown-item {
@@ -408,17 +364,16 @@
 }
 
 .sapps-tag {
-    padding: 6px 16px;
-    border-radius: 50px;
-    border: 1px solid #e2e8f0;
+    padding: 5px 12px;
+    border-radius: 0;
+    border: 1px solid var(--border-strong, #cbd5e1);
     background: #ffffff;
-    color: #64748b;
-    font-size: 0.8rem;
-    font-weight: 700;
+    color: #475569;
+    font-size: 0.78rem;
+    font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.2s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+    transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .sapps-tag:hover {
@@ -462,10 +417,10 @@
 /* ── App Card Design ── */
 .sapps-card {
     background: #ffffff;
-    border-radius: 24px;
-    border: 1px solid rgba(0, 0, 0, 0.04);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-    padding: 2rem;
+    border-radius: 0;
+    border: 1px solid var(--border-strong, #cbd5e1);
+    box-shadow: none;
+    padding: 1.5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -473,42 +428,42 @@
     height: 100%;
     position: relative;
     overflow: hidden;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: border-color 0.14s ease;
 }
 
 .sapps-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.06);
-    border-color: rgba(0, 128, 96, 0.15);
+    transform: none;
+    box-shadow: none;
+    border-color: #008060;
 }
 
-/* Card Header */
 .sapps-card-header {
     display: flex;
     align-items: flex-start;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .sapps-icon-box {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    border: 1px solid var(--border-hairline, #e2e8f0);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+    box-shadow: none;
 }
 
 .sapps-favicon {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
-    border-radius: 6px;
-    background-color: white;
+    border-radius: 0;
+    background-color: #ffffff;
     padding: 2px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
 }
 
 .sapps-title-area {
@@ -529,9 +484,10 @@
     background-color: #f1f5f9;
     color: #475569;
     padding: 3px 8px;
-    border-radius: 6px;
+    border-radius: 0;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.025em;
 }
@@ -541,9 +497,10 @@
     color: #d97706;
     border: 1px solid #fde68a;
     padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 0.72rem;
-    font-weight: 800;
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
     display: flex;
     align-items: center;
     gap: 3px;
@@ -590,9 +547,9 @@
 .sapps-highlight-box {
     background-color: #f8fafc;
     border-left: 3px solid #008060;
-    border-radius: 0 12px 12px 0;
-    padding: 0.85rem 1rem;
-    font-size: 0.88rem;
+    border-radius: 0;
+    padding: 0.8rem 0.9rem;
+    font-size: 0.85rem;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -618,10 +575,10 @@
 
 .sapps-badge-benefit,
 .sapps-badge-price {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 8px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 0;
 }
 
 .sapps-badge-benefit {
@@ -651,12 +608,12 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 10px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.85rem;
+    padding: 9px 10px;
+    border-radius: 0;
+    font-weight: 600;
+    font-size: 0.84rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .sapps-copy-name-btn {
@@ -687,15 +644,15 @@
 /* ── Empty State ── */
 .sapps-empty-state {
     text-align: center;
-    padding: 5rem 1rem;
-    background-color: white;
-    border-radius: 24px;
-    border: 2px dashed #e2e8f0;
+    padding: 4rem 1rem;
+    background-color: #ffffff;
+    border-radius: 0;
+    border: 1px dashed var(--border-strong, #cbd5e1);
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 500px;
-    margin: 3rem auto;
+    margin: 2.5rem auto;
 }
 
 .sapps-empty-icon {
@@ -721,27 +678,28 @@
 /* ── Toast Notifications ── */
 .sapps-toast {
     position: fixed;
-    bottom: 2rem;
-    left: 50%;
-    transform: translate(-50%, 50px);
+    bottom: 24px;
+    right: 24px;
     background-color: #0f172a;
     color: white;
-    padding: 12px 24px;
-    border-radius: 50px;
+    padding: 12px 18px;
+    border-radius: 0;
+    border: 1px solid #1e293b;
+    border-left: 3px solid #008060;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    font-weight: 600;
+    font-size: 0.86rem;
     z-index: 1000;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(80px);
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .sapps-toast.show {
-    transform: translate(-50%, 0);
+    transform: translateY(0);
     opacity: 1;
 }
 

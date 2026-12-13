@@ -1,4 +1,3 @@
-import React from 'react';
 import './Pages.css';
 
 function Privacy() {
@@ -7,7 +6,7 @@ function Privacy() {
       <div className="page-card">
         
         {/* Header */}
-        <section className="page-section" style={{ textAlign: 'center' }}>
+        <section className="page-section">
           <h1 className="page-title">Privacy Policy</h1>
           <p className="page-subtitle">Effective Date: May 29, 2026</p>
         </section>
@@ -24,9 +23,9 @@ function Privacy() {
         <section className="page-section">
           <h3><i className="fas fa-database"></i> What Data is Processed?</h3>
           <ul>
-            <li><li><i className="fas fa-check-circle"></i> <strong>Shopify Store URLs</strong>: Input coordinates are requested solely to scan products and build sheets in real-time.</li></li>
-            <li><li><i className="fas fa-check-circle"></i> <strong>Scraped Product Lists</strong>: Extracted arrays are compiled directly in your browser's local memory and exported immediately as physical CSV/Excel files.</li></li>
-            <li><li><i className="fas fa-check-circle"></i> <strong>Form Inputs</strong>: Mappings, synapses, and values set inside the CSV Master Tool are held inside React local state variables and are lost when the page refreshes.</li></li>
+            <li><i className="fas fa-check-circle"></i> <strong>Shopify Store URLs</strong>: Input coordinates are requested solely to scan products and build sheets in real-time.</li>
+            <li><i className="fas fa-check-circle"></i> <strong>Scraped Product Lists</strong>: Extracted arrays are compiled directly in your browser's local memory and exported immediately as physical CSV/Excel files.</li>
+            <li><i className="fas fa-check-circle"></i> <strong>Form Inputs</strong>: Mappings, synapses, and values set inside the CSV Master Tool are held inside React local state variables and are lost when the page refreshes.</li>
           </ul>
         </section>
 

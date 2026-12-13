@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Reusable UI Button Component
+   Sharp 0px corners, crisp 1px structural borders, zero shadows/glows
+   ========================================================================== */
+
+.ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 0;
+    border: 1px solid transparent;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    user-select: none;
+}
+
+.ui-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Sizes */
+.ui-btn--sm {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 0.82rem;
+}
+
+.ui-btn--md {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 0.88rem;
+}
+
+.ui-btn--lg {
+    height: 48px;
+    padding: 0 24px;
+    font-size: 0.94rem;
+}
+
+.ui-btn--icon-only.ui-btn--sm {
+    width: 36px;
+    padding: 0;
+}
+
+.ui-btn--icon-only.ui-btn--md {
+    width: 42px;
+    padding: 0;
+}
+
+.ui-btn--full {
+    width: 100%;
+}
+
+/* Variants */
+.ui-btn--primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.ui-btn--primary:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.ui-btn--dark {
+    background-color: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+}
+
+.ui-btn--dark:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: #1e293b;
+    border-color: #1e293b;
+}
+
+.ui-btn--outline,
+.ui-btn--secondary {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+
+.ui-btn--outline:hover:not(:disabled):not([aria-disabled='true']),
+.ui-btn--secondary:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: #f8fafc;
+    border-color: #0f172a;
+}
+
+.ui-btn--ghost {
+    background-color: transparent;
+    border-color: transparent;
+    color: #475569;
+}
+
+.ui-btn--ghost:hover:not(:disabled):not([aria-disabled='true']) {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.ui-btn:disabled,
+.ui-btn--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.ui-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ui-btn__label {
+    display: inline-flex;
+    align-items: center;
+}
