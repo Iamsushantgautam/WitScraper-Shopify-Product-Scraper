@@ -3,19 +3,15 @@ import Toast from './Toast';
 import SectionHeader from './ui/SectionHeader';
 import Button from './ui/Button';
 import { ArrowRightIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, CopyIcon } from './ui/Icons';
+import { fetchWitvaultPublicData } from '../data/witvaultApi';
 import '../styles/PromptsCarousel.css';
 
 function PromptsCarousel() {
   const [prompts, setPrompts] = useState([]);
-  const [loading, setLoading] = useState(() => Boolean(import.meta.env.VITE_PUBLIC_API_KEY));
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const apiKey = import.meta.env.VITE_PUBLIC_API_KEY;
-    if (!apiKey) {
-      return;
-    }
-    fetch(`https://witvault-backend.onrender.com/api/apikeys/public/${apiKey}`)
-      .then((res) => res.json())
+    fetchWitvaultPublicData()
       .then((data) => {
         if (data && Array.isArray(data.prompts)) {
           const mapped = data.prompts.map((p) => {

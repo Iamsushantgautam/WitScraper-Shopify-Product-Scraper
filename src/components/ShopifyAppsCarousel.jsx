@@ -10,11 +10,12 @@ import {
   ExternalLinkIcon,
   StarIcon,
 } from './ui/Icons';
+import { fetchWitvaultPublicData } from '../data/witvaultApi';
 import '../styles/ShopifyAppsCarousel.css';
 
 function ShopifyAppsCarousel() {
   const [apps, setApps] = useState([]);
-  const [loading, setLoading] = useState(() => Boolean(import.meta.env.VITE_PUBLIC_API_KEY));
+  const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [toast, setToast] = useState({ show: false, message: '' });
@@ -36,12 +37,7 @@ function ShopifyAppsCarousel() {
   }, []);
 
   useEffect(() => {
-    const apiKey = import.meta.env.VITE_PUBLIC_API_KEY;
-    if (!apiKey) {
-      return;
-    }
-    fetch(`https://witvault-backend.onrender.com/api/apikeys/public/${apiKey}`)
-      .then((res) => res.json())
+    fetchWitvaultPublicData()
       .then((data) => {
         if (data && Array.isArray(data.shopifyApps)) {
           const mapped = data.shopifyApps.map((p) => {

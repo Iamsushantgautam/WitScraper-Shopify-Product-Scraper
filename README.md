@@ -28,9 +28,9 @@ Official web platform for **WitScraper** — an open-source, local-first Chrome 
 - **Framework:** React `^19.2.6` + Vite `^8.0.12`
 - **Data Utilities:** `papaparse` `^5.5.3`, `xlsx` `^0.18.5`
 - **Styling:** Custom CSS with sharp `0px` architectural geometry, `Inter` & `JetBrains Mono` typography, and reusable UI primitives (`src/components/ui/`)
-- **External Services:**
-  - WitVault Public API (`VITE_PUBLIC_API_KEY`) for prompts and curated Shopify apps
-  - Web3Forms API (`VITE_WEB3FORMS_ACCESS_KEY`) for contact and feedback form submissions
+- **External Services (Server-Side Proxied via `/api/*`):**
+  - WitVault API (`WITVAULT_API_KEY`) for prompts and curated Shopify apps
+  - Web3Forms API (`WEB3FORMS_ACCESS_KEY`) for contact and feedback form submissions
 
 ---
 
@@ -82,8 +82,8 @@ npm install
 Copy `.env.example` to `.env` and fill in your keys:
 
 ```env
-VITE_PUBLIC_API_KEY=your_public_api_key_here
-VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
+WITVAULT_API_KEY=your_public_api_key_here
+WEB3FORMS_ACCESS_KEY=your_web3forms_access_key_here
 ```
 
 ### 3. Available Scripts

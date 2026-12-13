@@ -14,22 +14,16 @@ function Feedback() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey) {
-      setStatus({ type: 'error', message: 'Feedback service key is not configured.' });
-      return;
-    }
     setIsSubmitting(true);
     setStatus({ type: '', message: '' });
-    
-    fetch('https://api.web3forms.com/submit', {
+
+    fetch('/api/contact', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
       body: JSON.stringify({
-        access_key: accessKey,
         formType: 'Feedback Form',
         email: CREATOR_INFO.email,
         _email: CREATOR_INFO.email,

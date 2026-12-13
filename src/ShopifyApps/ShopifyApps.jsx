@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './ShopifyApps.css';
 import ShopifyAppCard from './ShopifyAppCard';
+import { fetchWitvaultPublicData } from '../data/witvaultApi';
 
 const SappsDropdown = ({ label, value, options, onChange }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -100,17 +101,7 @@ const ShopifyApps = () => {
     const fetchApps = () => {
         setLoading(true);
         setError(null);
-        const apiKey = import.meta.env.VITE_PUBLIC_API_KEY;
-        if (!apiKey) {
-            setError('API key configuration is missing');
-            setLoading(false);
-            return;
-        }
-        fetch(`https://witvault-backend.onrender.com/api/apikeys/public/${apiKey}`)
-            .then(res => {
-                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-                return res.json();
-            })
+        fetchWitvaultPublicData()
             .then(data => {
                 if (data && Array.isArray(data.shopifyApps)) {
                     const mapped = data.shopifyApps.map(p => {

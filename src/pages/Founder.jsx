@@ -10,22 +10,6 @@ function Founder() {
       <section className="founder-hero-band">
         <div className="section-container">
           {/* Sub-navigation bar matching reference layout */}
-          <div className="founder-subnav">
-            <nav className="founder-subnav-links" aria-label="Founder Page Sections">
-              <a href="#founder-about" className="is-active">ABOUT</a>
-              <a href="#founder-philosophy">PHILOSOPHY</a>
-              <a href="#founder-channels">CHANNELS</a>
-              <a href="/docs">DOCS</a>
-            </nav>
-            <Button
-              href="/content"
-              variant="outline"
-              size="sm"
-              rightIcon={<ExternalLinkIcon size={13} />}
-            >
-              {FOUNDER_PROFILE.ctaLabel}
-            </Button>
-          </div>
 
           {/* Main Asymmetric Editorial Grid */}
           <div className="founder-hero-grid">

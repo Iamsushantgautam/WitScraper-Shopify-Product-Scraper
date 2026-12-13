@@ -1,5 +1,4 @@
-import React from 'react';
-import { TAG_META } from './ShopifyAiPrompt';
+import { TAG_META } from './tagMeta';
 
 function ShopifyPromptCard({ prompt: p, index, isFeatured, onCopy }) {
   const meta = TAG_META[p.tag] || { color: '#64748b', light: '#f1f5f9', icon: '📄' };
